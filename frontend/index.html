@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Forensics | Chat Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>FORENSICS<span>AI</span></h1>
+            </div>
+            <nav>
+                <button class="nav-item active" data-view="processes">
+                    <span class="icon">🔍</span> Processes
+                </button>
+                <button class="nav-item" data-view="analysis">
+                    <span class="icon">📊</span> Analysis
+                </button>
+                <button class="nav-item" data-view="reports">
+                    <span class="icon">📄</span> Reports
+                </button>
+            </nav>
+            <div class="sidebar-status">
+                <div class="status-indicator online"></div>
+                <span>Engine Online</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- View: Processes -->
+            <section id="view-processes" class="view active">
+                <header>
+                    <h2>System Processes</h2>
+                    <p>Select a process to begin deep memory analysis.</p>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="proc-search" placeholder="Search by name or PID...">
+                    <button id="refresh-procs" class="btn-secondary">Refresh</button>
+                </div>
+                <div class="process-list-container">
+                    <h3 style="padding: 16px; border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.1); margin:0;">Chat & Browser Apps</h3>
+                    <table id="process-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>PID</th>
+                                <th>Memory</th>
+                                <th>User</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="process-list-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+
+                    <br>
+                    <h3 style="padding: 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.1); margin:0;">Other Background Apps</h3>
+                    <table id="other-process-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>PID</th>
+                                <th>Memory</th>
+                                <th>User</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="other-process-list-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- View: Analysis -->
+            <section id="view-analysis" class="view">
+                <header>
+                    <div class="header-with-status">
+                        <h2>Live Analysis</h2>
+                        <div id="analysis-badge" class="badge">Idle</div>
+                    </div>
+                </header>
+                
+                <div class="analysis-grid">
+                    <!-- Progress Section -->
+                    <div class="panel progress-panel">
+                        <h3>Status: <span id="current-status">Waiting...</span></h3>
+                        <div class="progress-container">
+                            <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Chat View -->
+                    <div class="panel chat-panel">
+                        <h3>Recovered Messages</h3>
+                        <div id="chat-stream" class="chat-stream">
+                            <div class="empty-state">No messages recovered yet.</div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Findings -->
+                    <div class="panel tech-panel">
+                        <div class="card">
+                            <h3>Potential Encryption Keys</h3>
+                            <table class="findings-table">
+                                <thead>
+                                    <tr>
+                                        <th>Key (Hex)</th>
+                                        <th>Type</th>
+                                        <th>Entropy</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="key-findings-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card">
+                            <h3>YARA Threat Intel</h3>
+                            <table class="findings-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rule Match</th>
+                                        <th>Severity</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="yara-findings-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card">
+                            <h3>Recovered File Artifacts</h3>
+                            <table class="findings-table">
+                                <thead>
+                                    <tr>
+                                        <th>File Signature</th>
+                                        <th>Memory Offset</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="carved-files-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card">
+                            <h3>Network Extractor (IOCs)</h3>
+                            <table class="findings-table">
+                                <thead>
+                                    <tr>
+                                        <th>Indicator Type</th>
+                                        <th>Extracted Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ioc-findings-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Reports -->
+            <section id="view-reports" class="view">
+                <header>
+                    <h2>Saved Artifacts</h2>
+                    <p>Load and review previously extracted forensic reports.</p>
+                </header>
+                <div class="process-list-container">
+                    <table class="findings-table">
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Date Extracted</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-list-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification-toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Python Virtual Environment
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Forensics Artifacts & Sensitive Data
+# We MUST prevent pushing pure memory dumps to a public repo (massively exceeds Git size limits and poses extreme security risks)
+dumps/
+reports/
+*.dmp
+*.raw
+*.bin
+*.json
+
+# IDEs
+.vscode/
+.idea/
