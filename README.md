@@ -41,8 +41,8 @@ This tool automates the extraction of these fleeting artifacts before they are o
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/Live-Memory-Forensics.git
-   cd Live-Memory-Forensics
+   git clone https://github.com/sainivedhh/E2EEMemoryForensicsWithYARA.git
+   cd E2EEMemoryForensicsWithYARA
    ```
 
 2. **Set up a Virtual Environment & Install Dependencies:**
@@ -77,16 +77,6 @@ This tool automates the extraction of these fleeting artifacts before they are o
 2. **Native Acquisition:** Using the Windows `ReadProcessMemory` API, the scanner dumps chunks of active heap memory straight into the multi-stage extraction pipeline.
 3. **Artifact Discovery:** Memory arrays are processed through four independent heuristic extractors (Chat Extractor, YARA Scanner, Carver, IOC Hunter).
 4. **Intelligence Parsing:** Discovered intel is stripped of null-bytes, sanitized, scored, and delivered natively to the asynchronous UI grids.
-
----
-
-## 📚 Authors & Academic Thesis
-
-This pipeline was designed and implemented as part of a formal academic Capstone/Thesis at the **Amrita School of Computing**.
-
-- **Sai Nivedh S** (CH.SC.U4CYS23041)
-- **Samudrala Sai Satya Vikas** (CH.SC.U4CYS23042)
-- **Guided by:** Prof. K. Geetha (CSE-CYS Dept.)
 
 ---
 
